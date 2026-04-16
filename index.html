@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Interactiva: La Pigua</title>
+    <style>
+        :root {
+            --accent: #d4a373;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('fondo_escuela.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; padding: 20px; }
+        
+        .escudo { width: 100px; margin-bottom: 10px; }
+
+        .titulo-banner {
+            background: var(--accent);
+            color: white;
+            padding: 10px 50px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Reproductor de Sonido */
+        .audio-section {
+            background: var(--glass);
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            width: fit-content;
+        }
+
+        /* Carrusel de Imágenes */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .carousel-slide {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+        }
+        .carousel-slide img {
+             width: 100%;
+             flex-shrink: 0;
+             height: 450px; /* Puedes ajustar la altura según prefieras */
+             object-fit: contain; /* Esto evita que se recorte la cabeza o patas del ave */
+             background: rgba(255,255,255,0.2); /* Fondo suave por si la foto es angosta */
+        }
+
+        .btn-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            font-size: 20px;
+            border-radius: 50%;
+        }
+
+        .btn-prev { left: 10px; }
+        .btn-next { right: 10px; }
+
+        /* Grid de Información */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--glass);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 6px solid var(--accent);
+        }
+
+        footer {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="escudo.png" alt="Escudo" class="escudo">
+        <br>
+        <div class="titulo-banner">
+            <h1>PIGUA </h1>
+            <p><i>Daptrius chimachima </i></p>
+        </div>
+    </header>
+
+    <div class="audio-section">
+    <p>🔊 <b>Escucha el canto de la Pigua:</b></p>
+    <audio controls preload="auto" style="width: 100%;">
+        <source src="sonido.mp3" type="audio/mpeg">
+        <source src="./sonido.mp3" type="audio/mpeg">
+        Tu navegador no puede reproducir este audio.
+    </audio>
+</div>
+
+    <div class="carousel-container">
+        <div class="carousel-slide" id="slider">
+            <img src="imagen1.jpg" alt="Pigua 1">
+            <img src="imagen2.jpg" alt="Pigua 2">
+            <img src="imagen3.jpg" alt="Pigua 3">
+            <img src="imagen4.jpg" alt="Pigua 4">
+            <img src="imagen5.jpg" alt="Pigua 5">
+        </div>
+        <button class="btn-nav btn-prev" onclick="moveSlide(-1)">❮</button>
+        <button class="btn-nav btn-next" onclick="moveSlide(1)">❯</button>
+    </div>
+
+    <main class="grid">
+        <div class="card">
+            <h3>📏 Descripción Física </h3>
+            <ul>
+                <li>Tamaño: 40 a 46 cm </li>
+                <li>Machos: 277-335 g </li>
+                <li>Hembras: 307-364 g </li>
+                <li>Plumaje: Grisáceo superior y blanco inferior </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>🕵️ Curiosidad </h3>
+            <p>Fama de "ladrona" por aprovechar descuidos para llevarse comida.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌎 ¿Dónde vive? </h3>
+            <p>Desde Centroamérica hasta el norte de Argentina. Prefiere zonas abiertas y sabanas.</p>
+        </div>
+
+        <div class="card">
+            <h3>🍎 Alimentación </h3>
+            <p>Es omnívora: consume carroña, insectos y frutos.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>Elaborado por: Keily Carlosama, Maria Zuluaga </p>
+        <p>Grupo: 11-2  |  I.E.GOLONDRINAS  </p>
+    </footer>
+</div>
+
+<script>
+    let counter = 0;
+    const slider = document.getElementById('slider');
+    const images = document.querySelectorAll('.carousel-slide img');
+
+    function moveSlide(direction) {
+        counter += direction;
+        if (counter >= images.length) counter = 0;
+        if (counter < 0) counter = images.length - 1;
+        slider.style.transform = `translateX(${-counter * 100}%)`;
+    }
+</script>
+
+</body>
+</html>
